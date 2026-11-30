@@ -142,10 +142,10 @@ export default function MapPage() {
 
   return (
     <div className="map-wrap">
-            <MapContainer
+       <MapContainer
         center={DEFAULT_CENTER}
         zoom={13}
-        minZoom={3}
+        minZoom={1}
         maxBounds={[[-85, -180], [85, 180]]}
         maxBoundsViscosity={1}
         zoomControl={false}
@@ -154,6 +154,7 @@ export default function MapPage() {
                        <LayersControl position="topright">
           <LayersControl.BaseLayer checked={mapView !== 'satellite'} name="Street">
             <TileLayer
+            noWrap
               attribution="&copy; OpenStreetMap contributors"
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               eventHandlers={{ add: () => localStorage.setItem('mapView', 'street') }}
