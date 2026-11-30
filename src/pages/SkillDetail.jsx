@@ -31,8 +31,8 @@ export default function SkillDetail() {
   async function startChat() {
     setBusy(true)
     try {
-      const username = await startSkillChat(skill.id)
-      navigate(`/dm/${username}`)
+       await startSkillChat(skill.id)
+      navigate(`/jobs/${skill.id}/chat/${profile.id}`)
     } catch (err) {
       alert(err.message)
       setBusy(false)
@@ -67,7 +67,7 @@ export default function SkillDetail() {
   if (skill.mine) {
     action = (
       <>
-        <div className="skill-note">This is your post. People who chat with you show up in your Friends list.</div>
+        <div className="skill-note">This is your post. People who chat with you show up in Active jobs.</div>
         <button className="contact-btn" onClick={markDone} disabled={busy}>Job done</button>
         <button className="contact-btn danger-btn" onClick={remove} disabled={busy}>Delete post</button>
       </>

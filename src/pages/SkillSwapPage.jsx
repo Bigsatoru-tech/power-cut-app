@@ -31,7 +31,16 @@ export default function SkillSwapPage() {
       <div className="skill-header">
         <Link to="/" className="round-btn" aria-label="Back to map">←</Link>
         <h2>Skill Swap</h2>
-        <XpBadge />
+          <div className="skill-side">
+          <XpBadge />
+          <Link to="/jobs" className="jobs-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="7" width="18" height="13" rx="2" />
+              <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
+            </svg>
+            Active jobs
+          </Link>
+        </div>
       </div>
 
       <input

@@ -20,6 +20,7 @@ import RequireAdmin from './components/RequireAdmin'
 import WalletPage from './pages/WalletPage'
 import Dashboard from './pages/Dashboard'
 import AuthPage from './pages/AuthPage'
+import JobsPage, { JobPeople, JobChat } from './pages/Jobs'
 import useAuth from './hooks/useAuth'
 
 const NO_NAVBAR = ['/', '/login', '/signup', '/dev-login', '/admin/login', '/admin/signup']
@@ -60,6 +61,9 @@ export default function App() {
           <Route path="/skills" element={<SkillSwapPage />} />
           <Route path="/skills/offer" element={<OfferSkill />} />
           <Route path="/skills/:id" element={<SkillDetail />} />
+          <Route path="/jobs" element={<JobsPage />} />
+          <Route path="/jobs/:skillId" element={<JobPeople />} />
+          <Route path="/jobs/:skillId/chat/:userId" element={<JobChat />} />
           <Route path="/dm/:username" element={<DirectMessage />} />
           <Route path="/friends" element={<FriendsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
