@@ -142,7 +142,15 @@ export default function MapPage() {
 
   return (
     <div className="map-wrap">
-      <MapContainer center={DEFAULT_CENTER} zoom={13} zoomControl={false} style={{ height: '100%' }}>
+            <MapContainer
+        center={DEFAULT_CENTER}
+        zoom={13}
+        minZoom={3}
+        maxBounds={[[-85, -180], [85, 180]]}
+        maxBoundsViscosity={1}
+        zoomControl={false}
+        style={{ height: '100%' }}
+      >
                        <LayersControl position="topright">
           <LayersControl.BaseLayer checked={mapView !== 'satellite'} name="Street">
             <TileLayer
