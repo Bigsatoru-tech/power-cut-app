@@ -6,9 +6,10 @@ import { getLevelInfo } from '../data/currentUser'
 async function fetchProfile(userId) {
   const { data, error } = await supabase
     .from('profiles')
-        .select('id, username, full_name, phone, area, xp, role, is_moderator')
+    .select('id, username, full_name, phone, area, xp, role, is_moderator')
+    .eq('id', userId)
     .single()
-    if (error || !data) {
+  if (error || !data) {
     console.error('Profile load failed:', error)
     return null
   }
@@ -20,7 +21,7 @@ async function fetchProfile(userId) {
     area: data.area,
     xp: data.xp,
     role: data.role,
-        isModerator: !!data.is_moderator,
+    isModerator: !!data.is_moderator,
     level: getLevelInfo(data.xp).level,
   }
 }
@@ -28,7 +29,8 @@ async function fetchProfile(userId) {
 export default function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [checking, setChecking] = useState(true)
+  const [loadedFor, setLoadedFor] = useState(null)
 
   useEffect(() => {
     let active = true
@@ -36,14 +38,15 @@ export default function AuthProvider({ children }) {
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return
       setSession(data.session)
-      if (!data.session) setLoading(false)
+      setChecking(false)
     })
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
       setSession(newSession)
       if (!newSession) {
         setProfile(null)
-        setLoading(false)
+        setLoadedFor(null)
+        setChecking(false)
       }
     })
 
@@ -61,12 +64,15 @@ export default function AuthProvider({ children }) {
     fetchProfile(userId).then((p) => {
       if (!active) return
       setProfile(p)
-      setLoading(false)
+      setLoadedFor(userId)
     })
     return () => {
       active = false
     }
   }, [userId])
+
+  // still loading until the signed-in user's profile has arrived
+  const loading = checking || (!!userId && loadedFor !== userId)
 
   const refreshProfile = useCallback(async () => {
     if (!userId) return
