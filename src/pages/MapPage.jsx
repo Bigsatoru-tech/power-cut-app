@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MapContainer, TileLayer, CircleMarker, Popup, ZoomControl } from 'react-leaflet'
+import { MapContainer, TileLayer, CircleMarker, Popup, ZoomControl, LayersControl } from 'react-leaflet'
 import {
   getReports, createReport, confirmReport, restoreReport, saveMyLocation, subscribeToReportChanges,
 } from '../api'
@@ -142,10 +142,22 @@ export default function MapPage() {
   return (
     <div className="map-wrap">
       <MapContainer center={DEFAULT_CENTER} zoom={13} zoomControl={false} style={{ height: '100%' }}>
-        <TileLayer
-          attribution="&copy; OpenStreetMap contributors"
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
+                <LayersControl position="bottomleft">
+          <LayersControl.BaseLayer checked name="Street">
+            <TileLayer
+              attribution="&copy; OpenStreetMap contributors"
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+          </LayersControl.BaseLayer>
+          <LayersControl.BaseLayer name="Satellite">
+            <TileLayer
+              attribution="Imagery &copy; Esri, Maxar, Earthstar Geographics"
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              maxNativeZoom={17}
+              maxZoom={19}
+            />
+          </LayersControl.BaseLayer>
+        </LayersControl>
         <ZoomControl position="bottomleft" />
         <FlyOnce me={me} />
         {me && (
