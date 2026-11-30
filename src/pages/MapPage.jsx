@@ -8,6 +8,7 @@ import CommunityChat from '../components/CommunityChat'
 import MapHud from '../components/MapHud'
 import useAuth from '../hooks/useAuth'
 import { timeLeft } from '../utils/time'
+import { getPlaceName } from '../geocode'
 
 let infoShownOnce = false
 
@@ -181,7 +182,7 @@ export default function MapPage() {
           IP: {ip || '...'} · Location: {me ? me.source : 'finding...'}
         </div>
       )}
-      
+
       {me && me.source !== 'GPS' && (
         <div className="gps-warning">
           Your exact location is off. Allow GPS in your browser to report or confirm outages.
