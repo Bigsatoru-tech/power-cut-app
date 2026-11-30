@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MapContainer, TileLayer, CircleMarker, Popup, ZoomControl, LayersControl } from 'react-leaflet'
+import { MapContainer, TileLayer, CircleMarker, Popup, ZoomControl, LayersControl, LayerGroup } from 'react-leaflet'
 import {
   getReports, createReport, confirmReport, restoreReport, saveMyLocation, subscribeToReportChanges,
 } from '../api'
@@ -24,6 +24,7 @@ async function getIpInfo() {
 }
 
 export default function MapPage() {
+    const [mapView] = useState(() => localStorage.getItem('mapView') || 'street')
   const { refreshProfile } = useAuth()
   const [reports, setReports] = useState([])
   const [me, setMe] = useState(null)
@@ -142,20 +143,33 @@ export default function MapPage() {
   return (
     <div className="map-wrap">
       <MapContainer center={DEFAULT_CENTER} zoom={13} zoomControl={false} style={{ height: '100%' }}>
-                <LayersControl position="bottomleft">
-          <LayersControl.BaseLayer checked name="Street">
+                       <LayersControl position="topright">
+          <LayersControl.BaseLayer checked={mapView !== 'satellite'} name="Street">
             <TileLayer
               attribution="&copy; OpenStreetMap contributors"
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              eventHandlers={{ add: () => localStorage.setItem('mapView', 'street') }}
             />
           </LayersControl.BaseLayer>
-          <LayersControl.BaseLayer name="Satellite">
-            <TileLayer
-              attribution="Imagery &copy; Esri, Maxar, Earthstar Geographics"
-              url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-              maxNativeZoom={17}
-              maxZoom={19}
-            />
+          <LayersControl.BaseLayer checked={mapView === 'satellite'} name="Satellite">
+            <LayerGroup eventHandlers={{ add: () => localStorage.setItem('mapView', 'satellite') }}>
+              <TileLayer
+                attribution="Imagery and labels &copy; Esri and its data providers"
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                maxNativeZoom={17}
+                maxZoom={19}
+              />
+              <TileLayer
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}"
+                maxNativeZoom={17}
+                maxZoom={19}
+              />
+              <TileLayer
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
+                maxNativeZoom={17}
+                maxZoom={19}
+              />
+            </LayerGroup>
           </LayersControl.BaseLayer>
         </LayersControl>
         <ZoomControl position="bottomleft" />
