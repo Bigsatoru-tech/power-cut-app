@@ -4108,3 +4108,76 @@ body,
   color: var(--green);
 }
 .leaflet-control-layers-list input { accent-color: var(--green); margin: 0; }
+/* ---------- Map HUD: neon gradient design (top left) ---------- */
+@font-face {
+  font-family: 'Im Joking';
+  src: local("I'm Joking"), url('/fonts/ImJoking.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Arial Rounded';
+  src: local('Arial Rounded MT Bold'), local('ArialRoundedMTBold'),
+       url('/fonts/ArialRoundedMTBold.ttf') format('truetype');
+  font-display: swap;
+}
+
+.hud-left {
+  --neon: linear-gradient(90deg, rgb(149, 15, 255), rgb(252, 0, 255), rgb(153, 15, 255), rgb(228, 5, 255));
+  --panel: linear-gradient(100deg, #262c3d, #1c2638);
+  gap: 8px;
+  font-family: 'Arial Rounded', 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif;
+}
+
+/* gradient border + dark panel */
+.hud-left .hud-profile,
+.hud-left .hud-card {
+  border: 2px solid transparent;
+  background: var(--panel) padding-box, var(--neon) border-box;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.hud-left .hud-profile { border-radius: 34px; padding: 14px 18px; gap: 16px; }
+.hud-left .hud-card { border-radius: 999px; padding: 8px 14px 8px 10px; gap: 12px; min-height: 58px; }
+
+/* avatar */
+.hud-left .hud-avatar {
+  width: 50px; height: 50px; border: 2px solid transparent;
+  background: linear-gradient(#0e1326, #0e1326) padding-box, var(--neon) border-box;
+  color: #e000ff; font-family: 'Im Joking', 'Arial Rounded', sans-serif;
+  font-size: 24px; font-weight: 400;
+}
+.hud-left .hud-level {
+  right: -8px; bottom: -9px; min-width: 0; height: auto; padding: 0;
+  background: none; color: transparent; -webkit-text-stroke: 1.5px #d400ff;
+  font-family: 'Im Joking', 'Arial Rounded', sans-serif; font-size: 20px; font-weight: 400;
+}
+
+/* name, level, bar */
+.hud-left .hud-profile-info b {
+  font-size: 20px; font-weight: 400; color: #fff; line-height: 1.1;
+}
+.hud-left .hud-lvl,
+.hud-left .hud-xp-text span,
+.hud-left .hud-card-sub {
+  background: var(--neon); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent; opacity: 1;
+}
+.hud-left .hud-lvl { font-size: 12px; font-weight: 400; margin-top: 1px; }
+.hud-left .hud-xp-bar { height: 4px; background: #0b1020; margin-top: 3px; }
+.hud-left .hud-xp-fill { background: var(--neon); border-radius: 4px; }
+.hud-left .hud-xp-text {
+  font-family: 'Im Joking', 'Arial Rounded', sans-serif; font-size: 9px; font-weight: 400;
+  margin-top: 2px; opacity: 1;
+}
+
+/* Friends and Wallet cards */
+.hud-left .hud-icon-tile {
+  width: 42px; height: 42px; border-radius: 12px; background: #3d4452;
+}
+.hud-left .hud-icon-tile svg { display: none; } /* design shows empty tiles: delete this line to bring the icons back */
+.hud-left .hud-card-text { font-size: 19px; font-weight: 400; color: #fff; line-height: 1.05; }
+.hud-left .hud-card-sub { font-size: 15px; font-weight: 400; line-height: 1.05; }
+.hud-left .hud-wallet .hud-card-sub {
+  font-family: 'Im Joking', 'Arial Rounded', sans-serif;
+}
+.hud-left .hud-chevron { color: #c800ff; opacity: 1; }
