@@ -4108,15 +4108,18 @@ body,
   color: var(--green);
 }
 .leaflet-control-layers-list input { accent-color: var(--green); margin: 0; }
-/* ---------- Map HUD: neon gradient design (top left) ---------- */
-.hud-left {
-  --neon: linear-gradient(90deg, rgb(149, 15, 255), rgb(252, 0, 255), rgb(153, 15, 255), rgb(228, 5, 255));
+/* ---------- Map design: gold gradient ---------- */
+:root {
+  --neon: linear-gradient(70deg, rgb(102, 51, 0) 0%, rgb(255, 204, 0) 41%, rgb(102, 51, 0) 100%);
   --panel: linear-gradient(100deg, #262c3d, #1c2638);
+  --gold: #ffcc00;
+}
+
+/* ===== Top left: profile, Friends, Wallet ===== */
+.hud-left {
   gap: 8px;
   font-family: 'Nunito', 'Arial Rounded MT Bold', system-ui, sans-serif;
 }
-
-/* gradient border + dark panel */
 .hud-left .hud-profile,
 .hud-left .hud-card {
   border: 2px solid transparent;
@@ -4127,23 +4130,18 @@ body,
 .hud-left .hud-profile { border-radius: 34px; padding: 14px 18px; gap: 16px; }
 .hud-left .hud-card { border-radius: 999px; padding: 8px 14px 8px 10px; gap: 12px; min-height: 58px; }
 
-/* avatar and level number (Fredoka) */
 .hud-left .hud-avatar {
   width: 50px; height: 50px; border: 2px solid transparent;
   background: linear-gradient(#0e1326, #0e1326) padding-box, var(--neon) border-box;
-  color: #e000ff; font-family: 'Fredoka', 'Nunito', sans-serif;
+  color: var(--gold); font-family: 'Fredoka', 'Nunito', sans-serif;
   font-size: 24px; font-weight: 600;
 }
 .hud-left .hud-level {
   right: -8px; bottom: -9px; min-width: 0; height: auto; padding: 0;
-  background: none; color: transparent; -webkit-text-stroke: 1.5px #d400ff;
+  background: none; color: transparent; -webkit-text-stroke: 1.5px var(--gold);
   font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 20px; font-weight: 600;
 }
-
-/* name, level, XP bar */
-.hud-left .hud-profile-info b {
-  font-size: 20px; font-weight: 800; color: #fff; line-height: 1.1;
-}
+.hud-left .hud-profile-info b { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.1; }
 .hud-left .hud-lvl,
 .hud-left .hud-xp-text span,
 .hud-left .hud-card-sub {
@@ -4157,30 +4155,20 @@ body,
   font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 9px; font-weight: 600;
   margin-top: 2px; opacity: 1;
 }
-
-/* Friends and Wallet cards */
-.hud-left .hud-icon-tile {
-  width: 42px; height: 42px; border-radius: 12px; background: #3d4452;
-  color: #d400ff;
-}
+.hud-left .hud-icon-tile { width: 42px; height: 42px; border-radius: 12px; background: #3d4452; color: var(--gold); }
 .hud-left .hud-friends .hud-icon-tile,
-.hud-left .hud-wallet .hud-icon-tile { color: #d400ff; }
+.hud-left .hud-wallet .hud-icon-tile { color: var(--gold); }
 .hud-left .hud-card-text { font-size: 19px; font-weight: 800; color: #fff; line-height: 1.05; }
 .hud-left .hud-card-sub { font-size: 15px; font-weight: 800; line-height: 1.05; }
 .hud-left .hud-wallet .hud-card-sub { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 600; }
-.hud-left .hud-chevron { color: #c800ff; opacity: 1; }
-/* ---------- Map: neon style for everything else ---------- */
-:root {
-  --neon: linear-gradient(90deg, rgb(149, 15, 255), rgb(252, 0, 255), rgb(153, 15, 255), rgb(228, 5, 255));
-  --panel: linear-gradient(100deg, #262c3d, #1c2638);
-}
+.hud-left .hud-chevron { color: var(--gold); opacity: 1; }
 
-/* Skill Swap circle, its label, theme toggle */
+/* ===== Right side: Skill Swap, label, theme toggle ===== */
 .hud-right .hud-circle,
 .hud-right .icon-btn {
   border: 2px solid transparent;
   background: var(--panel) padding-box, var(--neon) border-box;
-  color: #d400ff;
+  color: var(--gold);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 .hud-right .icon-btn { color: #fff; }
@@ -4194,7 +4182,7 @@ body,
   padding: 1px 10px;
 }
 
-/* Layers (street / satellite) button */
+/* ===== Street / satellite button ===== */
 .leaflet-top.leaflet-right .leaflet-control-layers {
   border: 2px solid transparent;
   background: #fff padding-box, var(--neon) border-box;
@@ -4207,12 +4195,12 @@ body,
   font-weight: 800;
 }
 .leaflet-control-layers-list label:has(input:checked) span {
-  background: rgba(212, 0, 255, 0.2);
-  color: #ff5cff;
+  background: rgba(255, 204, 0, 0.18);
+  color: var(--gold);
 }
-.leaflet-control-layers-list input { accent-color: #d400ff; }
+.leaflet-control-layers-list input { accent-color: var(--gold); }
 
-/* Zoom + and - */
+/* ===== Zoom + and - ===== */
 .map-wrap .leaflet-bar.leaflet-control-zoom {
   border: 2px solid transparent;
   background: var(--panel) padding-box, var(--neon) border-box;
@@ -4220,19 +4208,18 @@ body,
 .map-wrap .leaflet-bar.leaflet-control-zoom a {
   background: transparent;
   color: #fff;
-  border-bottom: 1px solid rgba(212, 0, 255, 0.35);
+  border-bottom: 1px solid rgba(255, 204, 0, 0.35);
 }
-.map-wrap .leaflet-bar.leaflet-control-zoom a:hover { background: rgba(212, 0, 255, 0.2); }
+.map-wrap .leaflet-bar.leaflet-control-zoom a:hover { background: rgba(255, 204, 0, 0.18); }
 
-/* "Light is out" button */
+/* ===== Report buttons: "Light is out" stays red ===== */
 .map-wrap .report-btn:not(.restore-btn) {
   border: none;
-  background: var(--neon);
+  background: var(--red);
   color: #fff;
   border-radius: 999px;
   font-family: 'Nunito', 'Arial Rounded MT Bold', sans-serif;
   font-weight: 800;
-  box-shadow: 0 6px 20px rgba(228, 5, 255, 0.45);
 }
 .map-wrap .restore-btn {
   border-radius: 999px;
@@ -4240,7 +4227,7 @@ body,
   font-weight: 800;
 }
 
-/* Chat button and panel */
+/* ===== Chat button and panel ===== */
 .chat-fab {
   border: 2px solid transparent;
   background: var(--panel) padding-box, var(--neon) border-box;
@@ -4257,7 +4244,7 @@ body,
 }
 .chat-panel .chat-header { background: transparent; font-weight: 800; }
 
-/* Map popups */
+/* ===== Map popups ===== */
 .leaflet-popup-content-wrapper {
   border: 2px solid transparent;
   background: var(--panel) padding-box, var(--neon) border-box;
@@ -4277,15 +4264,22 @@ body,
   font-weight: 800;
   cursor: pointer;
 }
-.popup-faded { color: #e9a6ff; }
+.popup-faded { color: #ffe08a; }
 
-/* GPS warning and info chip */
-.gps-warning,
-.info-chip {
+/* ===== GPS warning has the gold border; the IP pill has no colour ===== */
+.gps-warning {
   border: 2px solid transparent;
   background: var(--panel) padding-box, var(--neon) border-box;
   color: #fff;
   border-radius: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+}
+.info-chip {
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 999px;
   font-family: 'Nunito', sans-serif;
   font-weight: 800;
 }
