@@ -4384,3 +4384,16 @@ body,
   -webkit-background-clip: text;
   background-clip: text;
 }
+/* left label, e.g. "10 XP" */
+.hud-left .hud-xp-text span:first-child {
+  background: linear-gradient(90deg, rgb(250, 157, 64) 0%, rgb(255, 204, 0) 60%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* right label, e.g. "100 XP" */
+.hud-left .hud-xp-text span:last-child {
+  background: linear-gradient(90deg, rgb(245, 156, 67) 0%, rgb(255, 204, 0) 60%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
