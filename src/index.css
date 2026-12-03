@@ -4169,3 +4169,123 @@ body,
 .hud-left .hud-card-sub { font-size: 15px; font-weight: 800; line-height: 1.05; }
 .hud-left .hud-wallet .hud-card-sub { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 600; }
 .hud-left .hud-chevron { color: #c800ff; opacity: 1; }
+/* ---------- Map: neon style for everything else ---------- */
+:root {
+  --neon: linear-gradient(90deg, rgb(149, 15, 255), rgb(252, 0, 255), rgb(153, 15, 255), rgb(228, 5, 255));
+  --panel: linear-gradient(100deg, #262c3d, #1c2638);
+}
+
+/* Skill Swap circle, its label, theme toggle */
+.hud-right .hud-circle,
+.hud-right .icon-btn {
+  border: 2px solid transparent;
+  background: var(--panel) padding-box, var(--neon) border-box;
+  color: #d400ff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.hud-right .icon-btn { color: #fff; }
+.hud-right .hud-circle-label {
+  border: 2px solid transparent;
+  background: var(--panel) padding-box, var(--neon) border-box;
+  color: #fff;
+  font-family: 'Nunito', 'Arial Rounded MT Bold', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 1px 10px;
+}
+
+/* Layers (street / satellite) button */
+.leaflet-top.leaflet-right .leaflet-control-layers {
+  border: 2px solid transparent;
+  background: #fff padding-box, var(--neon) border-box;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.leaflet-top.leaflet-right .leaflet-control-layers-expanded {
+  background: var(--panel) padding-box, var(--neon) border-box;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+}
+.leaflet-control-layers-list label:has(input:checked) span {
+  background: rgba(212, 0, 255, 0.2);
+  color: #ff5cff;
+}
+.leaflet-control-layers-list input { accent-color: #d400ff; }
+
+/* Zoom + and - */
+.map-wrap .leaflet-bar.leaflet-control-zoom {
+  border: 2px solid transparent;
+  background: var(--panel) padding-box, var(--neon) border-box;
+}
+.map-wrap .leaflet-bar.leaflet-control-zoom a {
+  background: transparent;
+  color: #fff;
+  border-bottom: 1px solid rgba(212, 0, 255, 0.35);
+}
+.map-wrap .leaflet-bar.leaflet-control-zoom a:hover { background: rgba(212, 0, 255, 0.2); }
+
+/* "Light is out" button */
+.map-wrap .report-btn:not(.restore-btn) {
+  border: none;
+  background: var(--neon);
+  color: #fff;
+  border-radius: 999px;
+  font-family: 'Nunito', 'Arial Rounded MT Bold', sans-serif;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(228, 5, 255, 0.45);
+}
+.map-wrap .restore-btn {
+  border-radius: 999px;
+  font-family: 'Nunito', 'Arial Rounded MT Bold', sans-serif;
+  font-weight: 800;
+}
+
+/* Chat button and panel */
+.chat-fab {
+  border: 2px solid transparent;
+  background: var(--panel) padding-box, var(--neon) border-box;
+  color: #fff;
+  font-family: 'Nunito', 'Arial Rounded MT Bold', sans-serif;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.chat-panel {
+  border: 2px solid transparent;
+  background: var(--panel) padding-box, var(--neon) border-box;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+}
+.chat-panel .chat-header { background: transparent; font-weight: 800; }
+
+/* Map popups */
+.leaflet-popup-content-wrapper {
+  border: 2px solid transparent;
+  background: var(--panel) padding-box, var(--neon) border-box;
+  color: #fff;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+}
+.leaflet-popup-tip { background: #1c2638; }
+.leaflet-popup-content button {
+  border: none;
+  background: var(--neon);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  margin-top: 6px;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.popup-faded { color: #e9a6ff; }
+
+/* GPS warning and info chip */
+.gps-warning,
+.info-chip {
+  border: 2px solid transparent;
+  background: var(--panel) padding-box, var(--neon) border-box;
+  color: #fff;
+  border-radius: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+}

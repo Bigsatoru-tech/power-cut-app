@@ -3,7 +3,7 @@ import { signInUser, signUpUser } from '../userAuth'
 
 export default function DevLogin() {
   const [mode, setMode] = useState('signin')
-    const [form, setForm] = useState({ email: '', password: '', username: '', phone: '' })
+  const [form, setForm] = useState({ email: '', password: '', username: '', phone: '' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -28,9 +28,9 @@ export default function DevLogin() {
   return (
     <form className="form-page" onSubmit={submit}>
       <h2>{mode === 'signup' ? 'Test sign up' : 'Test sign in'} (temporary)</h2>
-                <label className="field">Phone
-            <input required value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="0803 123 4567" />
-          </label>
+      <label className="field">Email
+        <input type="email" required value={form.email} onChange={(e) => set('email', e.target.value)} />
+      </label>
       {mode === 'signup' && (
         <>
           <label className="field">Username
@@ -38,9 +38,6 @@ export default function DevLogin() {
           </label>
           <label className="field">Phone
             <input required value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="0803 123 4567" />
-          </label>
-          <label className="field">Area
-            <AreaSelect value={form.area} onChange={(v) => set('area', v)} />
           </label>
         </>
       )}
