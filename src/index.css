@@ -4364,3 +4364,23 @@ body,
   display: block;
   width: fit-content;
 }
+/* "Lvl 1 → 2" */
+.hud-left .hud-lvl {
+  background: linear-gradient(90deg, rgb(243, 129, 15) 0%, rgb(255, 204, 0) 60%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* "3 friends" */
+.hud-left .hud-friends .hud-card-sub {
+  background: linear-gradient(90deg, rgb(226, 134, 43) 0%, rgb(255, 204, 0) 60%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* "40 XP" in Wallet */
+.hud-left .hud-wallet .hud-card-sub {
+  background: linear-gradient(90deg, rgb(219, 142, 65) 0%, rgb(255, 204, 0) 60%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
