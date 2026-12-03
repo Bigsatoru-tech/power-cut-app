@@ -4181,3 +4181,20 @@ body,
   font-family: 'Im Joking', 'Arial Rounded', sans-serif;
 }
 .hud-left .hud-chevron { color: #c800ff; opacity: 1; }
+/* ---------- HUD fonts: mobile-safe matches ---------- */
+.hud-left {
+  font-family: 'Nunito', 'Arial Rounded MT Bold', system-ui, sans-serif;
+}
+.hud-left .hud-profile-info b,
+.hud-left .hud-lvl,
+.hud-left .hud-card-text,
+.hud-left .hud-card-sub {
+  font-weight: 800;
+}
+.hud-left .hud-avatar,
+.hud-left .hud-level,
+.hud-left .hud-xp-text,
+.hud-left .hud-wallet .hud-card-sub {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 600;
+}
