@@ -4283,3 +4283,84 @@ body,
   font-family: 'Nunito', sans-serif;
   font-weight: 800;
 }
+/* ---------- Fixes: level badge, text gradient, zoom ---------- */
+:root {
+  --neon-text: linear-gradient(75deg, rgb(102, 51, 0) 0%, rgb(255, 204, 0) 90%);
+}
+
+/* level number: thick, smooth, joined to the circle */
+.hud-left .hud-level {
+  right: -9px; bottom: -13px; z-index: 2;
+  min-width: 0; height: auto; padding: 0; background: none;
+  color: #0e1326; -webkit-text-fill-color: #0e1326;
+  -webkit-text-stroke: 5px #d9a300; paint-order: stroke fill;
+  font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 30px; font-weight: 600; line-height: 1;
+}
+
+/* gradient on every small text, fitted to the text itself */
+.hud-left .hud-lvl,
+.hud-left .hud-card-sub,
+.hud-left .hud-xp-text span,
+.hud-left .hud-initial {
+  display: inline-block;
+  width: fit-content;
+  background: var(--neon-text);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.hud-left .hud-card-text { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* zoom buttons back to the plain look */
+.map-wrap .leaflet-bar.leaflet-control-zoom {
+  border: none;
+  background: var(--card);
+}
+.map-wrap .leaflet-bar.leaflet-control-zoom a {
+  background: var(--card);
+  color: var(--text);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+.map-wrap .leaflet-bar.leaflet-control-zoom a:last-child { border-bottom: none; }
+.map-wrap .leaflet-bar.leaflet-control-zoom a:hover { background: rgba(148, 163, 184, 0.2); }
+/* ---------- Level number on top of the circle; layers button moves up ---------- */
+.hud-left .hud-avatar { overflow: visible; z-index: 1; }
+.hud-left .hud-level {
+  position: absolute;
+  right: -7px;
+  bottom: -11px;
+  z-index: 10;
+  pointer-events: none;
+  min-width: 0; height: auto; padding: 0; background: none;
+  color: #0e1326; -webkit-text-fill-color: #0e1326;
+  -webkit-text-stroke: 5px #d9a300; paint-order: stroke fill;
+  font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 30px; font-weight: 600; line-height: 1;
+}
+.leaflet-top.leaflet-right .leaflet-control-layers { margin-top: 104px; }
+/* ---------- Level number in a small circle ---------- */
+.hud-left .hud-level {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  z-index: 10;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ffcc00;
+  color: #111;
+  -webkit-text-fill-color: #111;
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+  font-family: 'Nunito', 'Arial Rounded MT Bold', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* level progress back under the username */
+.hud-left .hud-lvl {
+  display: block;
+  width: fit-content;
+}

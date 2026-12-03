@@ -3,7 +3,6 @@ import { getLevelInfo } from '../data/currentUser'
 import { initials } from '../skillsApi'
 import useAuth from '../hooks/useAuth'
 import useFriends from '../hooks/useFriends'
-import ThemeToggle from './ThemeToggle'
 import { FriendsIcon, WalletIcon, SwapIcon, ChevronIcon } from './icons'
 
 export default function MapHud() {
@@ -17,7 +16,7 @@ export default function MapHud() {
       <div className="hud-left">
         <Link to="/profile" className="hud-profile">
           <div className="hud-avatar">
-            {initials(profile.name)}
+           <span className="hud-initial">{initials(profile.name)}</span>
             <span className="hud-level">{level}</span>
           </div>
           <div className="hud-profile-info">
@@ -60,7 +59,6 @@ export default function MapHud() {
           <SwapIcon size={24} />
         </Link>
         <span className="hud-circle-label">Skill Swap</span>
-        <ThemeToggle />
       </div>
     </>
   )

@@ -24,7 +24,7 @@ async function getIpInfo() {
 }
 
 export default function MapPage() {
-    const [mapView] = useState(() => localStorage.getItem('mapView') || 'street')
+  const [mapView] = useState(() => (localStorage.getItem('mapView') === 'satellite' ? 'satellite' : 'street'))
   const { refreshProfile } = useAuth()
   const [reports, setReports] = useState([])
   const [me, setMe] = useState(null)
@@ -151,10 +151,10 @@ export default function MapPage() {
         zoomControl={false}
         style={{ height: '100%' }}
       >
-                       <LayersControl position="topright">
-          <LayersControl.BaseLayer checked={mapView !== 'satellite'} name="Street">
+                <LayersControl position="topright">
+          <LayersControl.BaseLayer checked={mapView === 'street'} name="Street">
             <TileLayer
-            noWrap
+              noWrap
               attribution="&copy; OpenStreetMap contributors"
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               eventHandlers={{ add: () => localStorage.setItem('mapView', 'street') }}
@@ -163,17 +163,20 @@ export default function MapPage() {
           <LayersControl.BaseLayer checked={mapView === 'satellite'} name="Satellite">
             <LayerGroup eventHandlers={{ add: () => localStorage.setItem('mapView', 'satellite') }}>
               <TileLayer
+                noWrap
                 attribution="Imagery and labels &copy; Esri and its data providers"
                 url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                 maxNativeZoom={17}
                 maxZoom={19}
               />
               <TileLayer
+                noWrap
                 url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}"
                 maxNativeZoom={17}
                 maxZoom={19}
               />
               <TileLayer
+                noWrap
                 url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
                 maxNativeZoom={17}
                 maxZoom={19}
