@@ -4488,3 +4488,46 @@ body,
     left: 10px !important;
   }
 }
+.layers-btn { position: relative; }
+.layers-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(70deg, rgb(102,51,0) 0%, rgb(255,204,0) 41%, rgb(102,51,0) 100%);
+  color: #0b1226;
+  border: 2px solid #0b1226;
+}
+
+/* fix: page was taller than the phone screen */
+.map-wrap { height: 100dvh !important; min-height: 0 !important; }
+
+@media (max-width: 700px) {
+  .report-btn {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+    width: min(60vw, 250px) !important;
+    font-size: 15px !important;
+    padding: 12px 10px !important;
+  }
+  .zoom-ctl {
+    left: 10px !important;
+    bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+  }
+  .info-chip {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+    max-width: 86vw !important;
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+  .gps-warning { bottom: calc(130px + env(safe-area-inset-bottom)) !important; }
+}

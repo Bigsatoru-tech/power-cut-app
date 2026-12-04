@@ -268,6 +268,21 @@ export default function MapPage() {
               <path d="m3 13 9 5 9-5" />
               <path d="m3 17.5 9 5 9-5" opacity="0.55" />
             </svg>
+                      <span className="layers-badge" aria-hidden="true">
+            {view === 'street' ? (
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
+                <path d="M9 4v14M15 6v14" />
+              </svg>
+            ) : (
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+              </svg>
+            )}
+          </span>
           </button>
           {showLayers && (
             <div className="layers-menu">
