@@ -5,7 +5,7 @@ import useAuth from '../hooks/useAuth'
 import useFriends from '../hooks/useFriends'
 import { FriendsIcon, WalletIcon, SwapIcon, ChevronIcon } from './icons'
 
-export default function MapHud() {
+export default function MapHud({ children }) {
   const { profile } = useAuth()
   const { friends, incoming } = useFriends()
   const { level, progress } = getLevelInfo(profile.xp)
@@ -55,10 +55,11 @@ export default function MapHud() {
       </div>
 
       <div className="hud-right">
-        <Link to="/skills" className="hud-circle" aria-label="Skill Swap">
-          <SwapIcon size={24} />
+        <Link to="/skills" className="hud-skill" aria-label="Skill Swap">
+          <span className="hud-circle"><SwapIcon size={24} /></span>
+          <span className="hud-circle-label">Skill Swap</span>
         </Link>
-        <span className="hud-circle-label">Skill Swap</span>
+        {children}
       </div>
     </>
   )

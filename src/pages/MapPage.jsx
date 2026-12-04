@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { MapContainer, TileLayer, CircleMarker, Popup, ZoomControl, LayersControl, LayerGroup } from 'react-leaflet'
+import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet'
 import {
   getReports, createReport, confirmReport, restoreReport, saveMyLocation, subscribeToReportChanges,
 } from '../api'
+import { getPlaceName } from '../geocode'
 import FlyOnce from '../components/FlyOnce'
 import CommunityChat from '../components/CommunityChat'
 import MapHud from '../components/MapHud'
 import useAuth from '../hooks/useAuth'
 import { timeLeft } from '../utils/time'
-import { getPlaceName } from '../geocode'
 
 let infoShownOnce = false
 
 const COLORS = { pending: '#fbc02d', verified: '#e53935', restored: '#43a047' }
 const DEFAULT_CENTER = [6.5244, 3.3792]
+const VIEW_KEY = 'pcbMapView'
+const BOUNDS = [[-85, -180], [85, 180]]
 const NEED_GPS =
   'We need your exact (GPS) location to do this. Allow location access in your browser settings, then try again.'
 
@@ -24,14 +26,16 @@ async function getIpInfo() {
 }
 
 export default function MapPage() {
-  const [mapView] = useState(() => (localStorage.getItem('mapView') === 'satellite' ? 'satellite' : 'street'))
   const { refreshProfile } = useAuth()
   const [reports, setReports] = useState([])
   const [me, setMe] = useState(null)
   const [ip, setIp] = useState('')
   const [showInfo, setShowInfo] = useState(() => !infoShownOnce)
   const [holding, setHolding] = useState(false)
+  const [view, setView] = useState(() => (localStorage.getItem(VIEW_KEY) === 'satellite' ? 'satellite' : 'street'))
+  const [showLayers, setShowLayers] = useState(false)
   const holdTimer = useRef(null)
+  const mapRef = useRef(null)
 
   const myActive = reports.find((r) => r.mine && r.status !== 'restored')
 
@@ -96,7 +100,7 @@ export default function MapPage() {
   }
 
   async function handleReport() {
-      if (!me || me.source !== 'GPS') return alert(NEED_GPS)
+    if (!me || me.source !== 'GPS') return alert(NEED_GPS)
     try {
       // the report is placed where the user really is, named after the nearest town
       const place = await getPlaceName(me.lat, me.lng).catch(() => null)
@@ -108,7 +112,7 @@ export default function MapPage() {
   }
 
   async function handleConfirm(id) {
-        if (!me || me.source !== 'GPS') return alert(NEED_GPS)
+    if (!me || me.source !== 'GPS') return alert(NEED_GPS)
     try {
       await confirmReport(id, me.lat, me.lng)
       await refresh()
@@ -116,6 +120,12 @@ export default function MapPage() {
     } catch (err) {
       alert(err.message)
     }
+  }
+
+  function chooseView(next) {
+    setShowLayers(false)
+    setView(next)
+    localStorage.setItem(VIEW_KEY, next)
   }
 
   // Hold the button for 1.5 seconds to say the light is back
@@ -142,49 +152,43 @@ export default function MapPage() {
 
   return (
     <div className="map-wrap">
-       <MapContainer
+      <MapContainer
+        ref={mapRef}
         center={DEFAULT_CENTER}
         zoom={13}
-        minZoom={1}
-        maxBounds={[[-85, -180], [85, 180]]}
+        minZoom={3}
+        maxBounds={BOUNDS}
         maxBoundsViscosity={1}
         zoomControl={false}
         style={{ height: '100%' }}
       >
-                <LayersControl position="topright">
-          <LayersControl.BaseLayer checked={mapView === 'street'} name="Street">
+        {view === 'street' ? (
+          <TileLayer
+            key="street"
+            attribution="&copy; OpenStreetMap contributors"
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            noWrap
+            bounds={BOUNDS}
+          />
+        ) : (
+          <>
             <TileLayer
+              key="sat"
+              attribution="Tiles &copy; Esri, Maxar, Earthstar Geographics"
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              maxZoom={19}
               noWrap
-              attribution="&copy; OpenStreetMap contributors"
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              eventHandlers={{ add: () => localStorage.setItem('mapView', 'street') }}
+              bounds={BOUNDS}
             />
-          </LayersControl.BaseLayer>
-          <LayersControl.BaseLayer checked={mapView === 'satellite'} name="Satellite">
-            <LayerGroup eventHandlers={{ add: () => localStorage.setItem('mapView', 'satellite') }}>
-              <TileLayer
-                noWrap
-                attribution="Imagery and labels &copy; Esri and its data providers"
-                url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-                maxNativeZoom={17}
-                maxZoom={19}
-              />
-              <TileLayer
-                noWrap
-                url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}"
-                maxNativeZoom={17}
-                maxZoom={19}
-              />
-              <TileLayer
-                noWrap
-                url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
-                maxNativeZoom={17}
-                maxZoom={19}
-              />
-            </LayerGroup>
-          </LayersControl.BaseLayer>
-        </LayersControl>
-        <ZoomControl position="bottomleft" />
+            <TileLayer
+              key="sat-labels"
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
+              maxZoom={19}
+              noWrap
+              bounds={BOUNDS}
+            />
+          </>
+        )}
         <FlyOnce me={me} />
         {me && (
           <CircleMarker
@@ -204,6 +208,7 @@ export default function MapPage() {
           >
             <Popup>
               <b>Status:</b> {r.status}<br />
+              {r.place && <><b>Place:</b> {r.place}<br /></>}
               <b>Confirmations:</b> {r.confirmations}<br />
               {r.mine && <i>This is your report</i>}
               {!r.mine && r.status === 'pending' && (
@@ -214,6 +219,11 @@ export default function MapPage() {
           </CircleMarker>
         ))}
       </MapContainer>
+
+      <div className="zoom-ctl">
+        <button type="button" aria-label="Zoom in" onClick={() => mapRef.current?.zoomIn()}>+</button>
+        <button type="button" aria-label="Zoom out" onClick={() => mapRef.current?.zoomOut()}>−</button>
+      </div>
 
       {showInfo && (
         <div className="info-chip">
@@ -226,6 +236,7 @@ export default function MapPage() {
           Your exact location is off. Allow GPS in your browser to report or confirm outages.
         </div>
       )}
+
       {myActive ? (
         <button
           className={holding ? 'btn report-btn restore-btn holding' : 'btn report-btn restore-btn'}
@@ -239,10 +250,37 @@ export default function MapPage() {
           <span className="hold-label">Hold to say light is back</span>
         </button>
       ) : (
-        <button className="btn report-btn" onClick={handleReport}>Light is out</button>
+        <button className="btn report-btn" onClick={handleReport}>REPORT POWER CUT</button>
       )}
 
-      <MapHud />
+      <MapHud>
+        <div className="layers-wrap">
+          <button
+            type="button"
+            className="layers-btn"
+            aria-label="Map layers"
+            aria-expanded={showLayers}
+            onClick={() => setShowLayers((open) => !open)}
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m12 3 9 5-9 5-9-5 9-5z" />
+              <path d="m3 13 9 5 9-5" />
+              <path d="m3 17.5 9 5 9-5" opacity="0.55" />
+            </svg>
+          </button>
+          {showLayers && (
+            <div className="layers-menu">
+              <button type="button" className={view === 'street' ? 'active' : ''} onClick={() => chooseView('street')}>
+                Street
+              </button>
+              <button type="button" className={view === 'satellite' ? 'active' : ''} onClick={() => chooseView('satellite')}>
+                Satellite
+              </button>
+            </div>
+          )}
+        </div>
+      </MapHud>
       <CommunityChat room="power" title="Power Community" />
     </div>
   )
