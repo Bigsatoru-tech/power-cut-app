@@ -33,7 +33,6 @@ export default function MapPage() {
   const [showInfo, setShowInfo] = useState(() => !infoShownOnce)
   const [holding, setHolding] = useState(false)
   const [view, setView] = useState(() => (localStorage.getItem(VIEW_KEY) === 'satellite' ? 'satellite' : 'street'))
-  const [showLayers, setShowLayers] = useState(false)
   const holdTimer = useRef(null)
   const mapRef = useRef(null)
 
@@ -123,7 +122,6 @@ export default function MapPage() {
   }
 
   function chooseView(next) {
-    setShowLayers(false)
     setView(next)
     localStorage.setItem(VIEW_KEY, next)
   }
@@ -258,9 +256,8 @@ export default function MapPage() {
           <button
             type="button"
             className="layers-btn"
-            aria-label="Map layers"
-            aria-expanded={showLayers}
-            onClick={() => setShowLayers((open) => !open)}
+            aria-label={view === 'street' ? 'Switch to satellite view' : 'Switch to street view'}
+            onClick={() => chooseView(view === 'street' ? 'satellite' : 'street')}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -268,32 +265,22 @@ export default function MapPage() {
               <path d="m3 13 9 5 9-5" />
               <path d="m3 17.5 9 5 9-5" opacity="0.55" />
             </svg>
-                      <span className="layers-badge" aria-hidden="true">
-            {view === 'street' ? (
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
-                <path d="M9 4v14M15 6v14" />
-              </svg>
-            ) : (
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
-              </svg>
-            )}
-          </span>
+            <span className="layers-badge" aria-hidden="true">
+              {view === 'street' ? (
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
+                  <path d="M9 4v14M15 6v14" />
+                </svg>
+              ) : (
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+                </svg>
+              )}
+            </span>
           </button>
-          {showLayers && (
-            <div className="layers-menu">
-              <button type="button" className={view === 'street' ? 'active' : ''} onClick={() => chooseView('street')}>
-                Street
-              </button>
-              <button type="button" className={view === 'satellite' ? 'active' : ''} onClick={() => chooseView('satellite')}>
-                Satellite
-              </button>
-            </div>
-          )}
         </div>
       </MapHud>
       <CommunityChat room="power" title="Power Community" />
